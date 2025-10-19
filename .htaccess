@@ -1,0 +1,12 @@
+RewriteEngine On
+RewriteBase /PHP_ECOMMERCE/
+
+# Redirect to public folder
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
+
+# Security
+Options -Indexes
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql)$">
+Require all denied
+</FilesMatch>

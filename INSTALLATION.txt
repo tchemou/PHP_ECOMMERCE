@@ -1,0 +1,152 @@
+===========================================
+GUIDE D'INSTALLATION DÉTAILLÉ
+===========================================
+
+ÉTAPE 1: PRÉPARATION DE L'ENVIRONNEMENT
+-----------------------------------------
+
+1.1 Installer XAMPP/WAMP/LAMP
+   - Télécharger depuis: https://www.apachefriends.org/
+   - Installer avec PHP 8.0+ et MySQL 5.7+
+   - Vérifier que Apache et MySQL sont démarrés
+
+1.2 Vérifier les extensions PHP requises
+   - PDO
+   - pdo_mysql
+   - mbstring
+   - gd (pour les images)
+
+   Vérifier dans php.ini que ces lignes sont décommentées:
+   extension=pdo_mysql
+   extension=mbstring
+   extension=gd
+
+ÉTAPE 2: INSTALLATION DES FICHIERS
+------------------------------------
+
+2.1 Copier le dossier PHP_ECOMMERCE
+   - Placer dans: C:/xampp/htdocs/PHP_ECOMMERCE (Windows)
+   - Ou dans: /var/www/html/PHP_ECOMMERCE (Linux)
+
+2.2 Créer le dossier uploads
+   - Créer: PHP_ECOMMERCE/public/uploads/
+   - Donner les permissions d'écriture (chmod 755 sur Linux)
+
+ÉTAPE 3: CONFIGURATION DE LA BASE DE DONNÉES
+----------------------------------------------
+
+3.1 Accéder à phpMyAdmin
+   - Ouvrir: http://localhost/phpmyadmin
+   - Connexion avec root (pas de mot de passe par défaut)
+
+3.2 Créer la base de données
+   - Cliquer sur "Nouvelle base de données"
+   - Nom: ecommerce_db
+   - Interclassement: utf8mb4_unicode_ci
+   - Cliquer sur "Créer"
+
+3.3 Importer le schéma
+   - Sélectionner la base ecommerce_db
+   - Onglet "Importer"
+   - Choisir: database/schema.sql
+   - Cliquer sur "Exécuter"
+
+3.4 Importer les données de test
+   - Onglet "Importer"
+   - Choisir: database/seed.sql
+   - Cliquer sur "Exécuter"
+
+ÉTAPE 4: CONFIGURATION DE L'APPLICATION
+-----------------------------------------
+
+4.1 Modifier config/database.php
+   Ajuster si nécessaire:
+   define('DB_HOST', 'localhost');
+   define('DB_NAME', 'ecommerce_db');
+   define('DB_USER', 'root');
+   define('DB_PASS', '');  // Votre mot de passe MySQL
+
+4.2 Modifier config/config.php
+   Ajuster l'URL de base:
+   define('BASE_URL', 'http://localhost/PHP_ECOMMERCE/');
+
+   Configurer WhatsApp et Messenger:
+   define('WHATSAPP_NUMBER', '33612345678');  // Votre numéro
+   define('FB_PAGE_ID', 'votre-page-id');     // Votre page FB
+
+ÉTAPE 5: ACTIVER MOD_REWRITE (Apache)
+---------------------------------------
+
+5.1 Windows (XAMPP)
+   - Ouvrir: C:/xampp/apache/conf/httpd.conf
+   - Trouver et décommenter:
+     LoadModule rewrite_module modules/mod_rewrite.so
+   - Trouver "AllowOverride None" et changer en "AllowOverride All"
+   - Redémarrer Apache
+
+5.2 Linux
+   sudo a2enmod rewrite
+   sudo service apache2 restart
+
+ÉTAPE 6: TESTER L'INSTALLATION
+--------------------------------
+
+6.1 Accéder au site
+   Frontend: http://localhost/PHP_ECOMMERCE/
+
+6.2 Tester la connexion admin
+   URL: http://localhost/PHP_ECOMMERCE/admin
+   Email: admin@shop.com
+   Password: Admin123!
+
+6.3 Vérifier les fonctionnalités
+   ✓ Catalogue de produits affiché
+   ✓ Ajout au panier fonctionne
+   ✓ Page de contact génère les liens
+   ✓ Admin accessible et dashboard affiche les KPIs
+
+ÉTAPE 7: CONFIGURATION POUR LA PRODUCTION
+-------------------------------------------
+
+7.1 Sécurité
+   Dans config/config.php, changer:
+   error_reporting(0);
+   ini_set('display_errors', 0);
+
+7.2 Base de données
+   - Créer un utilisateur MySQL dédié
+   - Lui donner uniquement les droits nécessaires
+   - Utiliser un mot de passe fort
+
+7.3 HTTPS
+   - Obtenir un certificat SSL (Let's Encrypt gratuit)
+   - Activer HTTPS
+   - Changer BASE_URL en https://
+
+7.4 Fichiers sensibles
+   - Protéger le dossier /config avec .htaccess
+   - Supprimer les fichiers de test/seed en production
+
+DÉPANNAGE
+----------
+
+Problème: "Database connection error"
+Solution: Vérifier les identifiants dans config/database.php
+
+Problème: "404 Not Found" sur toutes les pages
+Solution: Activer mod_rewrite Apache
+
+Problème: Images ne s'affichent pas
+Solution: Vérifier les permissions du dossier uploads/
+
+Problème: Erreur "Cannot modify header"
+Solution: Vérifier qu'il n'y a pas d'espace avant <?php
+
+SUPPORT
+--------
+Pour toute question, vérifier:
+- Les logs Apache: C:/xampp/apache/logs/error.log
+- Les logs PHP dans le navigateur (F12 Console)
+- Les permissions des dossiers
+
+L'application est maintenant prête à l'emploi!

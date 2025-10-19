@@ -1,0 +1,249 @@
+===========================================
+STRUCTURE COMPLÈTE DU PROJET
+===========================================
+
+PHP_ECOMMERCE/
+│
+├── README.txt                          # Guide de démarrage rapide
+├── INSTALLATION.txt                    # Guide d'installation détaillé
+├── STRUCTURE.txt                       # Ce fichier
+├── .htaccess                          # Redirection vers /public
+│
+├── config/                            # Configuration
+│   ├── config.php                     # Configuration générale
+│   └── database.php                   # Connexion base de données
+│
+├── database/                          # Scripts SQL
+│   ├── schema.sql                     # Structure de la base
+│   └── seed.sql                       # Données de test
+│
+├── app/                               # Application (MVC)
+│   │
+│   ├── models/                        # Modèles (Logique données)
+│   │   ├── Product.php               # Gestion produits
+│   │   ├── Category.php              # Gestion catégories
+│   │   ├── Cart.php                  # Gestion panier
+│   │   ├── Transaction.php           # Gestion transactions/KPIs
+│   │   └── User.php                  # Gestion utilisateurs
+│   │
+│   ├── controllers/                   # Contrôleurs (Logique métier)
+│   │   ├── HomeController.php        # Page d'accueil
+│   │   ├── ProductController.php     # Catalogue produits
+│   │   ├── CartController.php        # Panier et contact
+│   │   ├── AuthController.php        # Authentification
+│   │   │
+│   │   └── admin/                    # Contrôleurs admin
+│   │       ├── DashboardController.php    # Tableau de bord KPIs
+│   │       ├── TransactionController.php  # Gestion transactions
+│   │       └── ProductController.php      # Gestion produits
+│   │
+│   └── views/                         # Vues (Templates HTML)
+│       │
+│       ├── layouts/                   # Templates communs
+│       │   ├── header.php            # En-tête site
+│       │   └── footer.php            # Pied de page
+│       │
+│       ├── home/
+│       │   └── index.php             # Page d'accueil
+│       │
+│       ├── product/
+│       │   ├── index.php             # Liste produits
+│       │   ├── view.php              # Détail produit
+│       │   └── category.php          # Produits par catégorie
+│       │
+│       ├── cart/
+│       │   ├── index.php             # Panier
+│       │   └── contact.php           # Page de contact/commande
+│       │
+│       ├── auth/
+│       │   ├── login.php             # Connexion
+│       │   └── register.php          # Inscription
+│       │
+│       ├── admin/
+│       │   ├── layouts/
+│       │   │   ├── header.php        # En-tête admin
+│       │   │   ├── sidebar.php       # Menu latéral
+│       │   │   └── footer.php        # Pied de page admin
+│       │   │
+│       │   ├── dashboard/
+│       │   │   └── index.php         # Dashboard avec graphiques KPIs
+│       │   │
+│       │   ├── transaction/
+│       │   │   ├── index.php         # Liste transactions
+│       │   │   └── view.php          # Détail transaction
+│       │   │
+│       │   └── product/
+│       │       ├── index.php         # Liste produits admin
+│       │       ├── create.php        # Créer produit
+│       │       └── edit.php          # Modifier produit
+│       │
+│       └── errors/
+│           └── 404.php               # Page 404
+│
+└── public/                            # Dossier public (accessible web)
+    │
+    ├── index.php                      # Point d'entrée (Routing)
+    ├── .htaccess                      # URL rewriting
+    │
+    ├── css/                           # Styles
+    │   ├── style.css                 # CSS site public
+    │   └── admin.css                 # CSS admin
+    │
+    ├── js/                            # Scripts JavaScript
+    │   ├── app.js                    # JS site public
+    │   └── admin.js                  # JS admin
+    │
+    └── uploads/                       # Images uploadées
+        └── (images produits)
+
+===========================================
+FONCTIONNALITÉS IMPLÉMENTÉES
+===========================================
+
+FRONTEND (CLIENT):
+✓ Page d'accueil avec produits vedettes
+✓ Catalogue complet avec recherche et filtres
+✓ Détail produit avec ajout au panier
+✓ Gestion du panier (ajout, modification, suppression)
+✓ Page de finalisation avec choix canal (WhatsApp/Messenger/Email)
+✓ Génération automatique du message avec liste produits
+✓ Intégration API WhatsApp, Facebook Messenger, Email
+✓ Authentification (inscription, connexion)
+✓ Design responsive Bootstrap 5
+✓ Sécurité CSRF, XSS, SQL Injection
+
+BACKEND (ADMIN):
+✓ Dashboard avec KPIs détaillés:
+  - Total transactions
+  - Ventes finalisées
+  - Taux de conversion
+  - Chiffre d'affaires réel
+✓ Graphiques Chart.js:
+  - Performance par canal
+  - Évolution des ventes (30 jours)
+  - Top 10 produits vendus
+✓ Gestion complète des transactions:
+  - Liste avec filtres (statut, canal, dates)
+  - Détail complet de chaque transaction
+  - Mise à jour du statut (pending/finalized/cancelled)
+  - Ajustement du montant final
+  - Export CSV
+✓ Gestion des produits (CRUD complet)
+✓ Gestion des catégories
+✓ Upload d'images
+✓ Interface moderne et intuitive
+
+SÉCURITÉ:
+✓ Protection SQL Injection (PDO Prepared Statements)
+✓ Protection XSS (htmlspecialchars)
+✓ Protection CSRF (tokens)
+✓ Validation des entrées utilisateur
+✓ Hash des mots de passe (bcrypt)
+✓ Contrôle d'accès (rôles admin/client)
+✓ Sessions sécurisées
+
+===========================================
+BASE DE DONNÉES (8 TABLES)
+===========================================
+
+1. users                # Utilisateurs
+2. categories           # Catégories produits
+3. products            # Produits
+4. transactions        # Commandes/contacts
+5. transaction_items   # Items de chaque transaction
+6. activity_logs       # Logs d'activité
+7. settings            # Paramètres système
+
+Relations:
+- products -> categories (many-to-one)
+- transactions -> users (many-to-one, nullable)
+- transaction_items -> transactions (many-to-one)
+- transaction_items -> products (many-to-one, nullable)
+
+===========================================
+TECHNOLOGIES UTILISÉES
+===========================================
+
+Backend:
+- PHP 8+ (Orienté objet)
+- MySQL (avec PDO)
+- Architecture MVC pure
+
+Frontend:
+- HTML5
+- CSS3 (avec Bootstrap 5.3)
+- JavaScript (Vanilla)
+- Bootstrap Icons
+- Chart.js (graphiques KPIs)
+
+Sécurité:
+- HTTPS recommandé
+- Sessions PHP
+- Tokens CSRF
+- Prepared Statements
+- Password hashing
+
+===========================================
+URLS PRINCIPALES
+===========================================
+
+PUBLIC:
+http://localhost/PHP_ECOMMERCE/                 # Accueil
+http://localhost/PHP_ECOMMERCE/product/index    # Catalogue
+http://localhost/PHP_ECOMMERCE/cart/index       # Panier
+http://localhost/PHP_ECOMMERCE/auth/login       # Connexion
+
+ADMIN:
+http://localhost/PHP_ECOMMERCE/admin/dashboard/index      # Dashboard KPIs
+http://localhost/PHP_ECOMMERCE/admin/transaction/index    # Transactions
+http://localhost/PHP_ECOMMERCE/admin/product/index        # Produits
+
+Login admin:
+Email: admin@shop.com
+Password: Admin123!
+
+===========================================
+PROCHAINES ÉTAPES POSSIBLES
+===========================================
+
+Extensions recommandées:
+□ Gestion des stocks en temps réel
+□ Système de notifications email
+□ Historique des commandes clients
+□ Statistiques avancées (revenus mensuels, prévisions)
+□ Gestion des avis clients
+□ Programme de fidélité
+□ Codes promo/réductions
+□ Multi-devises
+□ Multi-langues
+□ API RESTful
+□ Application mobile
+□ Paiement en ligne (Stripe, PayPal)
+
+===========================================
+NOTES IMPORTANTES
+===========================================
+
+1. Mot de passe admin par défaut: Admin123!
+   À CHANGER EN PRODUCTION !
+
+2. Configurer WhatsApp number et FB Page ID dans:
+   config/config.php
+
+3. Permissions dossier uploads/:
+   chmod 755 (Linux) ou propriétés (Windows)
+
+4. Pour production:
+   - Désactiver display_errors
+   - Activer HTTPS
+   - Changer les credentials DB
+   - Utiliser .env pour les secrets
+
+5. Backup régulier de la base de données
+
+6. Les transactions sont loggées automatiquement
+   pour tracking et analytics
+
+===========================================
+FIN DE LA DOCUMENTATION
+===========================================
